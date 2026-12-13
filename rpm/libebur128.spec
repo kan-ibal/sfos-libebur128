@@ -43,13 +43,17 @@ export CXXFLAGS="%{optflags} -include %{SOURCE1}"
 
 %install
 %make_install
+if [ ! -f COPYING ] && [ -f "%{_sourcedir}/../COPYING" ]; then
+    cp -p "%{_sourcedir}/../COPYING" COPYING
+fi
+
 
 %post -p /sbin/ldconfig
 
 %postun -p /sbin/ldconfig
 
 %files
-%license ./.sfdk/src/COPYING
+%license COPYING
 %{_libdir}/libebur128.so.1
 %{_libdir}/libebur128.so.1.*
 
